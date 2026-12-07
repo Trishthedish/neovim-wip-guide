@@ -6,6 +6,10 @@ return function()
 
   -- 🔍 Helper: auto-detect the Python interpreter
   local function get_python_path(workspace)
+    -- 🛟 If Pyright found no project folder (e.g. a lone .py file with no .git or
+    -- pyproject.toml), `workspace` is nil. Fall back to the folder Neovim was
+    -- started from so the .venv check below doesn't crash.
+    workspace = workspace or vim.fn.getcwd()
     -- 1️⃣ Use currently active virtualenv
     if vim.env.VIRTUAL_ENV then
       return vim.env.VIRTUAL_ENV .. "/bin/python"
