@@ -1,20 +1,57 @@
 # -------------------------------------------------------
+# Template .gitignore (copied from my dotfiles)
+# -------------------------------------------------------
+# Source:  ~/dev/dotfiles/yourdotfiles/.gitignore
+# Copied into new repos by the add-gitignore alias.
+#
+# My global ignore (~/.config/git/ignore) holds the same rules
+# on purpose during my transition to relying on it. This copy
+# protects any repo on a machine where the global file isn't
+# set up yet.
+#
+# Plan: slim this template to project-only rules (env files,
+# keys, venvs, node_modules, build output) once every machine
+# has the global file. That will be its own commit.
+#
+# Team or open-source repo? Don't copy this in. Use the repo's
+# own .gitignore and keep personal rules in the global file.
+#
+# See which file and line ignores something:
+#   git check-ignore -v --no-index <path>
+
+# -------------------------------------------------------
 # General OS and Volume-Level Ignore Rules (macOS)
 # -------------------------------------------------------
 
 # macOS system metadata files (often created automatically)
-.DS_Store              # Finder folder metadata
-.AppleDouble           # AppleDouble encoded files (resource forks)
-.LSOverride            # Custom Finder view settings
-.Icon                  # Custom folder icons (binary, often ends in \r)
+
+# Finder folder metadata
+.DS_Store
+# AppleDouble encoded files (resource forks)
+.AppleDouble
+# Custom Finder view settings
+.LSOverride
+# Custom folder icons (binary, often ends in \r)
+# The real name is "Icon" plus an invisible carriage return;
+# [[:cntrl:]] matches that one character
+Icon[[:cntrl:]]
+
 
 # Spotlight & Trash system folders (not needed in repos)
-.Spotlight-V100        # Spotlight index
-.Trashes               # Trash folder for removable drives
-.fseventsd             # File system events daemon metadata
-.TemporaryItems        # Temporary cache files (e.g., from Office)
-.VolumeIcon.icns       # Custom disk icon
-.DocumentRevisions-V100 # Versioning support by Apple (e.g. Pages, TextEdit)
+
+# Spotlight index
+.Spotlight-V100
+# Trash folder for removable drives
+.Trashes
+# File system events daemon metadata
+.fseventsd
+# Temporary cache files (e.g., from Office)
+.TemporaryItems
+# Custom disk icon
+.VolumeIcon.icns
+# Versioning support by Apple (e.g. Pages, TextEdit)
+.DocumentRevisions-V100
+
 
 # Time Machine backup indicator
 .com.apple.timemachine.donotpresent
@@ -36,13 +73,18 @@ ehthumbs.db
 # -------------------------------------------------------
 # 📝 Neovim Temporary Files (Swaps, Backups, Undo)
 # -------------------------------------------------------
-
-*.swp       # Swap files - unsaved changes
-*.swo       # Older swap versions
-*.swn       # Additional swap backups
-*.bak       # Manual or auto-created backups
-*.tmp       # General temporary files
-*.un~       # Undo history (sometimes used by plugins)
+# Swap files - unsaved changes
+*.swp
+# Older swap versions
+*.swo
+# Additional swap backups
+*.swn
+# Manual or auto-created backups
+*.bak
+# General temporary files
+*.tmp
+# Undo history (sometimes used by plugins)
+*.un~
 
 # Neovim backup/swap folders if you configure them
 # .nv_backups/
@@ -53,9 +95,26 @@ ehthumbs.db
 # 📦 Docker and Dev Environment (add your own below)
 # -------------------------------------------------------
 
-# Ignore environment variable files (used in Docker/CI)
-*.env
+# Ignore environment variable files used in Docker/CI
+# (API keys, passwords, local configs)
 .env
+*.env
+
+# Also block environment variants
+# (.env.local, .env.production, .env.dev)
+.env.*
+
+# Optional: Uncomment below to allow safe blueprint files (fake values only)
+# Note: Must stay AFTER .env.* because Git applies the last matching rule
+# If git says .env.example is ignored, uncomment the lines below.
+# !.env.example
+# !.env.sample
+# !.env.template
+
+# Block private keys and certificates (e.g. AWS key pairs)
+# This also hides public certs.
+# To track one anyway: git add -f <file>.pem
+*.pem
 
 # -------------------------------------------------------
 # 🔧 IDE/editor-specific files (add based on your tools)
@@ -66,3 +125,51 @@ ehthumbs.db
 
 # JetBrains IDEs (uncomment if you use: PyCharm, IntelliJ, etc.)
 # .idea/
+
+# -------------------------------------------------------
+# 🐍 Python (virtual envs, bytecode, tool caches)
+# -------------------------------------------------------
+
+# Virtual environments
+.venv/
+venv/
+
+# Compiled bytecode
+__pycache__/
+*.pyc
+
+# Test, type-check and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage report data
+.coverage
+
+# -------------------------------------------------------
+# 🟩 Node (installed packages)
+# -------------------------------------------------------
+
+# Installed packages (rebuilt any time with npm install)
+# Lockfiles like package-lock.json are NOT ignored on purpose:
+# they pin exact versions, so they should be tracked.
+node_modules/
+
+# -------------------------------------------------------
+# 🏗️ Terraform (state, plugins, variable files)
+# -------------------------------------------------------
+# Added ahead of first use: I plan to start using Terraform soon.
+# Provider plugins and local working data (rebuilt by terraform init)
+.terraform/
+
+# State files record real resource details and can hold secrets in plain text
+*.tfstate
+*.tfstate.*
+
+# Variable files often hold secrets (keys, passwords)
+# To track one on purpose: git add -f <file>.tfvars
+*.tfvars
+*.tfvars.json
+
+# NOT ignored on purpose: .terraform.lock.hcl pins provider versions,
+# so it should be tracked.
